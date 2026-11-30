@@ -31,12 +31,19 @@ speakr-app/
 │   ├── routers/
 │   │   ├── auth.py           # POST /auth/verify
 │   │   ├── profile.py        # GET/PUT /profile
-│   │   ├── call.py           # POST /call/end
-│   │   └── match.py          # WebSocket /ws/match
+│   │   ├── call.py           # POST /call/end, /call/direct, /call/rate
+│   │   ├── match.py          # WebSocket /ws/match
+│   │   ├── room.py           # /room/* group voice rooms
+│   │   ├── notify.py         # /notify/* FCM push triggers
+│   │   ├── moderation.py     # POST /report
+│   │   └── ai_partner.py     # /ai/* Shivani AI practice partner
 │   ├── services/
 │   │   ├── supabase_client.py
+│   │   ├── supabase_realtime.py
 │   │   ├── redis_client.py
-│   │   └── agora_service.py
+│   │   ├── agora_service.py
+│   │   ├── notification_service.py
+│   │   └── gemini_service.py
 │   └── models/
 │       └── schemas.py
 │
