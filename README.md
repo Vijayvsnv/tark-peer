@@ -8,7 +8,7 @@ Random strangers se voice call karo, dost banao, practice karo.
 
 | Layer | Technology |
 |-------|-----------|
-| Mobile App | Flutter (Android + iOS) |
+| Mobile App | Flutter (Android) |
 | Backend | FastAPI (Python, async) |
 | Database + Auth | Supabase (PostgreSQL) |
 | Voice Calls | Agora RTC |
