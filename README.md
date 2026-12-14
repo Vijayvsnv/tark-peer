@@ -182,6 +182,9 @@ AGORA_APP_ID=
 AGORA_APP_CERTIFICATE=
 REDIS_URL=redis://localhost:6379
 JWT_SECRET=
+FIREBASE_SERVICE_ACCOUNT_JSON=   # optional locally — falls back to backend/firebase-service-account.json
+GEMINI_API_KEY=                  # empty = /ai/* endpoints return 503
+GEMINI_MODEL=gemini-2.0-flash    # optional, default shown
 ```
 
 ### Flutter (`flutter_app/.env`)
