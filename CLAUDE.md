@@ -811,7 +811,7 @@ Turn-taking engine. Wraps `speech_to_text` (STT) and `flutter_tts` (TTS) — no 
 - `ValueNotifier<AiVoiceState> state` — `idle / listening / thinking / speaking / error`
 - `ValueNotifier<String> partialText` — live partial STT transcript for UI display
 - `init()` — initializes STT (`stt.initialize`) + TTS (`setLanguage('en-IN')`, rate 0.5, pitch 1.0, completion handler). Sets `state = error` if STT unavailable.
-- `startListening()` — `listenFor: 30s`, `pauseFor: 2s`, `partialResults: true`, `localeId: 'en_IN'`. On final result: non-empty → `state = thinking`, calls `onUserTurn(text)`; empty → increments `_consecutiveEmpty`; after 2 → `_startSilenceCallback()` (re-listen + 20s timer before `onUserSilent`).
+- `startListening()` — `listenFor: 30s`, `pauseFor: 2s`, `partialResults: true`, `localeId: 'en_US'`. On final result: non-empty → `state = thinking`, calls `onUserTurn(text)`; empty → increments `_consecutiveEmpty`; after 4 → `_startSilenceCallback()` (re-listen + 20s timer before `onUserSilent`).
 - `speak(text)` — **stops STT first** (`_stt.stop()` + 150ms delay) then `_tts.speak()`. TTS completion → re-enters `startListening()`. This order is mandatory to prevent echo loops.
 - `pauseListening()` / `resumeListening()` — called on mic mute and app lifecycle events.
 - `stopAll()` — cancels timers, stops STT + TTS, sets `_disposed = true`. Called in `dispose()` and on call end.
@@ -1437,7 +1437,7 @@ The `notifications` Supabase table is for **in-app** notification history (misse
 - No analytics event parameters contain email, name, phone, message content, or voice transcripts.
 
 ### 31. Privacy Policy — Google Gemini
-`speakr-app/legal/privacy.html` section 5 (Third-Party Service Processors) now lists **Google Gemini API**: only text transcripts (not audio) are sent during AI sessions; conversation text is not linked to the user's identity.
+`legal/privacy.html` section 5 (Third-Party Service Processors) now lists **Google Gemini API**: only text transcripts (not audio) are sent during AI sessions; conversation text is not linked to the user's identity.
 
 ### 26. Legal Pages
-`speakr-app/legal/privacy.html` and `terms.html` are production-ready static HTML pages for GitHub Pages hosting. URLs hardcoded in `constants.dart` as `kPrivacyPolicyUrl` and `kTermsUrl`. Both contain `<!-- TODO: legal entity name -->` placeholder. Contact email is `support@tarkpeer.example` (placeholder).
+`legal/privacy.html` and `terms.html` are production-ready static HTML pages for GitHub Pages hosting. URLs hardcoded in `constants.dart` as `kPrivacyPolicyUrl` and `kTermsUrl`. Both contain `<!-- TODO: legal entity name -->` placeholder. Contact email is `support@tarkpeer.example` (placeholder).
