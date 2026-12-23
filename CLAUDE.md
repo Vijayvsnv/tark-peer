@@ -492,8 +492,9 @@ flutter_app/lib/
 │   │   ├── call_history_screen.dart
 │   │   └── blocked_users_screen.dart
 │   ├── home/
-│   │   ├── home_screen.dart        — 4-tab shell (Learn, Practice, Games, Progress)
+│   │   ├── home_screen.dart        — 5-tab shell (Learn, Practice, AI Talk, Games, Progress)
 │   │   ├── learn_tab.dart
+│   │   ├── ai_tab.dart             — AI Talk tab: Shivani profile card, daily quota, start button
 │   │   ├── games_tab.dart
 │   │   ├── progress_tab.dart
 │   │   └── topic_level_screen.dart
@@ -533,11 +534,11 @@ flutter_app/lib/
 | Route | Screen | Notes |
 |---|---|---|
 | `/` | `SplashScreen` | Checks session, routes to onboarding/login/setup/home |
-| `/onboarding` | `OnboardingScreen` | 4-slide intro, first launch only |
+| `/onboarding` | `OnboardingScreen` | 5-slide intro, first launch only |
 | `/login` | `LoginScreen` | Email + password |
 | `/signup` | `SignupScreen` | Email + password + name |
 | `/setup` | `SetupScreen` | Profile completion (name, age, gender, country, state, occupation, sector, mother tongue, avatar) |
-| `/home` | `HomeScreen` | 4-tab shell |
+| `/home` | `HomeScreen` | 5-tab shell |
 | `/profile` | `ProfileScreen` | Own profile + logout |
 | `/friends` | `FriendsScreen` | Friend list with search |
 | `/friend/:id` | `FriendProfileScreen` | Friend's full profile |
@@ -572,7 +573,7 @@ flutter_app/lib/
 - Has session + profile incomplete → `/setup`
 
 ### OnboardingScreen
-- 4 full-screen slides with emoji, title, subtitle.
+- 5 full-screen slides with emoji, title, subtitle.
 - "Skip" or "Get Started" → `OnboardingService.markSeen()` → `/login`
 - Animated dot indicator, slide-in page transitions.
 
@@ -586,7 +587,7 @@ flutter_app/lib/
 - On save: `ProfileService.updateProfile()` → `/home`.
 
 ### HomeScreen
-- 4-tab `IndexedStack`: Learn (index 0), Practice (index 1), Games (index 2), Progress (index 3).
+- 5-tab `IndexedStack`: Learn (index 0), Practice (index 1), AI Talk (index 2), Games (index 3), Progress (index 4).
 - Default tab: **Practice** (index 1).
 - AppBar: avatar (→ `/profile`), logo, chat icon (→ `/chat`), notification bell (friend requests badge).
 - Fetches stats from `/stats` every 15 seconds, displays live waiting/online/in-call counts.
@@ -679,6 +680,11 @@ flutter_app/lib/
 - List of topics for a level, with practiced/not-practiced state.
 - Tapping topic → bottom sheet with topic text, Copy button, "Use in Next Call" button.
 - "Use in Next Call" → `markPracticed()` → `/matching` (no filter).
+
+### AiTab
+- "AI Talk" tab: Shivani profile card (labeled as AI) plus today's session quota from `AiPartnerService.getQuota()`.
+- Start button → `/ai-call`. If no sessions remain, shows a daily-limit snackbar instead.
+- Pull-to-refresh reloads the quota.
 
 ### GamesTab
 - Shows 5 game cards: Vocabulary Quiz, Word Scramble, Fill in Blanks, Pronunciation Challenge, Dictation.
