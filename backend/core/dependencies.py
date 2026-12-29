@@ -12,7 +12,8 @@ async def get_current_user(token: str = Query(...)) -> dict:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
 
 
-async def verify_token(token: str) -> dict:
+async def verify_token(token: str) -> dict | None:
+    """Non-raising variant of get_current_user: returns None if the token is invalid."""
     try:
         response = supabase_admin.auth.get_user(token)
         if not response or not response.user:
