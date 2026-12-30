@@ -4,7 +4,6 @@ from fastapi import APIRouter, HTTPException, Header, Depends
 from models.schemas import UpdateProfile
 from services import redis_client
 from services.supabase_client import supabase_admin
-from core.dependencies import get_current_user
 
 router = APIRouter(prefix="/profile", tags=["profile"])
 logger = logging.getLogger(__name__)

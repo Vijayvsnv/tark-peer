@@ -21,7 +21,7 @@ import logging
 import secrets
 import string
 from datetime import datetime, timedelta, timezone
-from typing import Annotated, Literal, Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, Field
