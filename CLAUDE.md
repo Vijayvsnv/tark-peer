@@ -297,7 +297,7 @@ All endpoints use `Authorization: Bearer <token>`. No Agora, no call_history wri
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/ai/start` | POST | Checks daily cap (`ai_daily:{uid}:{YYYY-MM-DD IST}` in Redis); if < 2 → INCRs counter (TTL 26h), creates `ai_session:{uuid}` HASH + `ai_turns:{session_id}` counter (TTL 900s). Returns `{session_id, max_seconds: 600, partner_name: "Shivani"}`. Returns 503 if `GEMINI_API_KEY` empty; 429 with `detail: "daily_limit"` if cap reached. |
+| `/ai/start` | POST | Checks daily cap (`ai_daily:{uid}:{YYYY-MM-DD IST}` in Redis); if < 5 → INCRs counter (TTL 26h), creates `ai_session:{uuid}` HASH + `ai_turns:{session_id}` counter (TTL 900s). Returns `{session_id, max_seconds: 600, partner_name: "Shivani"}`. Returns 503 if `GEMINI_API_KEY` empty; 429 with `detail: "daily_limit"` if cap reached. |
 | `/ai/quota` | GET | Returns `{used, limit, remaining}` from daily counter without incrementing. Never returns 429. |
 | `/ai/chat` | POST | Body: `{session_id, user_text, history}`. Validates session + owner; enforces 500-char limit on user_text; trims history to last 8 pairs server-side; checks turn counter (max 30). Calls `gemini_service.generate_reply()`. On LLM failure returns `{reply: "Sorry, I missed that...", fallback: true}` — never errors. |
 | `/ai/end` | POST | Body: `{session_id, transcript, duration_seconds}`. Deletes session keys. If transcript ≥ 4 turns: calls `gemini_service.generate_feedback()`. Returns `{feedback: {...} or null}`. Never errors. |
@@ -582,7 +582,7 @@ flutter_app/lib/
 
 ### SetupScreen
 - Loads existing profile on open.
-- Fields: Name, Age (13–100), Gender, Country (dropdown from `kCountryStates`), State (dropdown if country in map, else free-text), Occupation (free text), Sector (dropdown from `kSectors`), Mother Tongue (dropdown from `kLanguages`), Bio (optional), Avatar (via `AvatarPickerSheet`).
+- Fields: Name, Age (18–100), Gender, Country (dropdown from `kCountryStates`), State (dropdown if country in map, else free-text), Occupation (free text), Sector (dropdown from `kSectors`), Mother Tongue (dropdown from `kLanguages`), Bio (optional), Avatar (via `AvatarPickerSheet`).
 - On save: `ProfileService.updateProfile()` → `/home`.
 
 ### HomeScreen
@@ -811,7 +811,7 @@ Turn-taking engine. Wraps `speech_to_text` (STT) and `flutter_tts` (TTS) — no 
 - `ValueNotifier<AiVoiceState> state` — `idle / listening / thinking / speaking / error`
 - `ValueNotifier<String> partialText` — live partial STT transcript for UI display
 - `init()` — initializes STT (`stt.initialize`) + TTS (`setLanguage('en-IN')`, rate 0.5, pitch 1.0, completion handler). Sets `state = error` if STT unavailable.
-- `startListening()` — `listenFor: 30s`, `pauseFor: 2s`, `partialResults: true`, `localeId: 'en_IN'`. On final result: non-empty → `state = thinking`, calls `onUserTurn(text)`; empty → increments `_consecutiveEmpty`; after 2 → `_startSilenceCallback()` (re-listen + 20s timer before `onUserSilent`).
+- `startListening()` — `listenFor: 30s`, `pauseFor: 2s`, `partialResults: true`, `localeId: 'en_US'`. On final result: non-empty → `state = thinking`, calls `onUserTurn(text)`; empty → increments `_consecutiveEmpty`; after 4 → `_startSilenceCallback()` (re-listen + 20s timer before `onUserSilent`).
 - `speak(text)` — **stops STT first** (`_stt.stop()` + 150ms delay) then `_tts.speak()`. TTS completion → re-enters `startListening()`. This order is mandatory to prevent echo loops.
 - `pauseListening()` / `resumeListening()` — called on mic mute and app lifecycle events.
 - `stopAll()` — cancels timers, stops STT + TTS, sets `_disposed = true`. Called in `dispose()` and on call end.
@@ -1391,7 +1391,7 @@ After reporting from CallScreen: `_openReportSheet()` calls `ReportService`, on 
 6. At max 10 min: auto-end dialog → feedback sheet → /home
 7. On end: stopAll() → endSession() → feedback sheet if ≥4 transcript turns → /home
 
-**Daily limit:** 2 sessions per user per IST day. On 429 from `/ai/start`: show dialog "Come back tomorrow" → /home.
+**Daily limit:** 5 sessions per user per IST day. On 429 from `/ai/start`: show dialog "Come back tomorrow" → /home.
 
 **MatchingScreen integration:**
 - 45s remaining: `_AiOfferCard` slide-up (dismiss available)
