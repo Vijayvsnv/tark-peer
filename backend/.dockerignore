@@ -1,0 +1,14 @@
+# Python caches and virtualenvs
+**/__pycache__
+**/*.pyc
+.venv
+venv
+.pytest_cache
+
+# Local env file - docker-compose passes it via env_file, Render via its dashboard
+.env
+
+# Not needed at runtime
+test
+*.log
+2026-*.txt
