@@ -115,9 +115,25 @@ RLS (Row Level Security) sab tables pe enabled hai.
 | POST | `/auth/verify` | JWT validate |
 | GET | `/profile/me` | Apna profile |
 | PUT | `/profile/me` | Profile update |
+| DELETE | `/profile/me` | Account delete |
 | GET | `/profile/history` | Call history |
 | GET | `/profile/{id}` | Kisi ka profile |
 | POST | `/call/end` | Call khatam karo |
+| POST | `/call/direct` | Friend ko direct call |
+| POST | `/call/rate` | Partner ko 1–5 star rating |
+| POST | `/room/create` | Group voice room banao |
+| POST | `/room/join` | Code se room join karo |
+| POST | `/room/leave` | Room chhodo |
+| GET | `/room/public` | Active public rooms |
+| GET | `/room/{code}` | Room ki current state |
+| POST | `/notify/friend-request` | Friend request push |
+| POST | `/notify/friend-accepted` | Request accepted push |
+| POST | `/notify/message` | New message push |
+| POST | `/report` | User report karo |
+| POST | `/ai/start` | Shivani (AI Partner) session start |
+| GET | `/ai/quota` | Aaj ke bache hue AI sessions |
+| POST | `/ai/chat` | AI se reply lo |
+| POST | `/ai/end` | AI session end + feedback |
 | WS | `/ws/match` | Matchmaking WebSocket |
 
 ### WebSocket Events
